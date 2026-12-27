@@ -1,0 +1,118 @@
+<mujoco model="humanoid">
+    <compiler angle="degree" inertiafromgeom="true" />
+    <default>
+        <joint armature="1" damping="1" limited="true" />
+        <geom conaffinity="1" condim="1" contype="1" margin="0.001" rgba="0.15 0.50 0.95 1" />
+        <motor ctrllimited="true" ctrlrange="-.4 .4" />
+    </default>
+    <option integrator="RK4" iterations="50" solver="PGS" timestep="0.003">
+        
+    </option>
+    <size nkey="5" nuser_geom="1" />
+    <visual>
+        <global offwidth="1920" offheight="1080" /></visual>
+    <asset>
+        <texture builtin="gradient" height="100" rgb1=".4 .5 .6" rgb2="0 0 0" type="skybox" width="100" />
+        
+        <texture builtin="flat" height="1278" mark="cross" markrgb="1 1 1" name="texgeom" random="0.01" rgb1="0.8 0.6 0.4" rgb2="0.8 0.6 0.4" type="cube" width="127" />
+        <texture builtin="checker" height="100" name="texplane" rgb1="0 0 0" rgb2="0.8 0.8 0.8" type="2d" width="100" />
+        <material name="MatPlane" reflectance="0.5" shininess="1" specular="1" texrepeat="60 60" texture="texplane" />
+        <material name="geom" texture="texgeom" texuniform="true" />
+    </asset>
+    <worldbody>
+        <light cutoff="100" diffuse="1 1 1" dir="-0 0 -1.3" directional="true" exponent="1" pos="0 0 1.3" specular=".1 .1 .1" />
+        <body name="torso" pos="0 0 1.4">
+            <camera name="track" mode="trackcom" pos="0 -4 0" xyaxes="1 0 0 0 0 1" />
+            <joint armature="0" damping="0" limited="false" name="root" pos="0 0 0" stiffness="0" type="free" />
+            <geom fromto="0 -.07 0 0 .07 0" name="torso1" size="0.07" type="capsule" rgba="0.15 0.50 0.95 1" />
+            <geom name="head" pos="0 0 .19" size=".09" type="sphere" user="258" rgba="0.15 0.50 0.95 1" />
+            <geom fromto="-.01 -.06 -.12 -.01 .06 -.12" name="uwaist" size="0.06" type="capsule" rgba="0.15 0.50 0.95 1" />
+            <body name="lwaist" pos="-.01 0 -0.260" quat="1.000 0 -0.002 0">
+                <geom fromto="0 -.06 0 0 .06 0" name="lwaist" size="0.06" type="capsule" rgba="0.15 0.50 0.95 1" />
+                <joint armature="0.02" axis="0 0 1" damping="5" name="abdomen_z" pos="0 0 0.065" range="-45 45" stiffness="20" type="hinge" />
+                <joint armature="0.02" axis="0 1 0" damping="5" name="abdomen_y" pos="0 0 0.065" range="-75 30" stiffness="10" type="hinge" />
+                <body name="pelvis" pos="0 0 -0.165" quat="1.000 0 -0.002 0">
+                    <joint armature="0.02" axis="1 0 0" damping="5" name="abdomen_x" pos="0 0 0.1" range="-35 35" stiffness="10" type="hinge" />
+                    <geom fromto="-.02 -.07 0 -.02 .07 0" name="butt" size="0.09" type="capsule" rgba="0.15 0.50 0.95 1" />
+                    <body name="right_thigh" pos="0 -0.1 -0.04">
+                        <joint armature="0.01" axis="1 0 0" damping="5" name="right_hip_x" pos="0 0 0" range="-25 5" stiffness="10" type="hinge" />
+                        <joint armature="0.01" axis="0 0 1" damping="5" name="right_hip_z" pos="0 0 0" range="-60 35" stiffness="10" type="hinge" />
+                        <joint armature="0.0080" axis="0 1 0" damping="5" name="right_hip_y" pos="0 0 0" range="-110 20" stiffness="20" type="hinge" />
+                        <geom fromto="0 0 0 0 0.01 -.34" name="right_thigh1" size="0.06" type="capsule" rgba="0.15 0.50 0.95 1" />
+                        <body name="right_shin" pos="0 0.01 -0.403">
+                            <joint armature="0.0060" axis="0 -1 0" name="right_knee" pos="0 0 .02" range="-160 -2" type="hinge" />
+                            <geom fromto="0 0 0 0 0 -.3" name="right_shin1" size="0.049" type="capsule" rgba="0.15 0.50 0.95 1" />
+                            <body name="right_foot" pos="0 0 -0.45">
+                                <geom name="right_foot" pos="0 0 0.1" size="0.075" type="sphere" user="0" rgba="0.15 0.50 0.95 1" />
+                            </body>
+                        </body>
+                    </body>
+                    <body name="left_thigh" pos="0 0.1 -0.04">
+                        <joint armature="0.01" axis="-1 0 0" damping="5" name="left_hip_x" pos="0 0 0" range="-25 5" stiffness="10" type="hinge" />
+                        <joint armature="0.01" axis="0 0 -1" damping="5" name="left_hip_z" pos="0 0 0" range="-60 35" stiffness="10" type="hinge" />
+                        <joint armature="0.01" axis="0 1 0" damping="5" name="left_hip_y" pos="0 0 0" range="-110 20" stiffness="20" type="hinge" />
+                        <geom fromto="0 0 0 0 -0.01 -.34" name="left_thigh1" size="0.06" type="capsule" rgba="0.15 0.50 0.95 1" />
+                        <body name="left_shin" pos="0 -0.01 -0.403">
+                            <joint armature="0.0060" axis="0 -1 0" name="left_knee" pos="0 0 .02" range="-160 -2" stiffness="1" type="hinge" />
+                            <geom fromto="0 0 0 0 0 -.3" name="left_shin1" size="0.049" type="capsule" rgba="0.15 0.50 0.95 1" />
+                            <body name="left_foot" pos="0 0 -0.45">
+                                <geom name="left_foot" type="sphere" size="0.075" pos="0 0 0.1" user="0" rgba="0.15 0.50 0.95 1" />
+                            </body>
+                        </body>
+                    </body>
+                </body>
+            </body>
+            <body name="right_upper_arm" pos="0 -0.17 0.06">
+                <joint armature="0.0068" axis="2 1 1" name="right_shoulder1" pos="0 0 0" range="-85 60" stiffness="1" type="hinge" />
+                <joint armature="0.0051" axis="0 -1 1" name="right_shoulder2" pos="0 0 0" range="-85 60" stiffness="1" type="hinge" />
+                <geom fromto="0 0 0 .16 -.16 -.16" name="right_uarm1" size="0.04 0.16" type="capsule" rgba="0.15 0.50 0.95 1" />
+                <body name="right_lower_arm" pos=".18 -.18 -.18">
+                    <joint armature="0.0028" axis="0 -1 1" name="right_elbow" pos="0 0 0" range="-90 50" stiffness="0" type="hinge" />
+                    <geom fromto="0.01 0.01 0.01 .17 .17 .17" name="right_larm" size="0.031" type="capsule" rgba="0.15 0.50 0.95 1" />
+                    <geom name="right_hand" pos=".18 .18 .18" size="0.04" type="sphere" rgba="0.15 0.50 0.95 1" />
+                    <camera pos="0 0 0" />
+                </body>
+            </body>
+            <body name="left_upper_arm" pos="0 0.17 0.06">
+                <joint armature="0.0068" axis="2 -1 1" name="left_shoulder1" pos="0 0 0" range="-60 85" stiffness="1" type="hinge" />
+                <joint armature="0.0051" axis="0 1 1" name="left_shoulder2" pos="0 0 0" range="-60 85" stiffness="1" type="hinge" />
+                <geom fromto="0 0 0 .16 .16 -.16" name="left_uarm1" size="0.04 0.16" type="capsule" rgba="0.15 0.50 0.95 1" />
+                <body name="left_lower_arm" pos=".18 .18 -.18">
+                    <joint armature="0.0028" axis="0 -1 -1" name="left_elbow" pos="0 0 0" range="-90 50" stiffness="0" type="hinge" />
+                    <geom fromto="0.01 -0.01 0.01 .17 -.17 .17" name="left_larm" size="0.031" type="capsule" rgba="0.15 0.50 0.95 1" />
+                    <geom name="left_hand" pos=".18 -.18 .18" size="0.04" type="sphere" rgba="0.15 0.50 0.95 1" />
+                </body>
+            </body>
+        </body>
+    <geom type="box" name="seg_0" pos="2.5 0.0 -0.1" size="7.5 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 -0.0000 0" /><geom type="box" name="seg_1" pos="14.15375578035576 0.0 -0.45675514096689324" size="4.177596479034156 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 4.9039 0" /><geom type="box" name="seg_2" pos="23.266944210628235 0.0 -0.22596198065615558" size="4.965390189684131 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 -6.7960 0" /><geom type="box" name="seg_3" pos="32.12448033198565 0.0 0.5417931203043447" size="3.9384283353211402 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 -2.6308 0" /><geom type="box" name="seg_4" pos="39.47541482747974 0.0 0.45452600390978143" size="3.4395216526049954 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 4.4729 0" /><geom type="box" name="seg_5" pos="46.49470517364875 0.0 0.37959641192303606" size="3.5822731004172312 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 -3.0959 0" /><geom type="box" name="seg_6" pos="53.50309076541421 0.0 0.9871813172713714" size="3.449630702582537 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 -6.8851 0" /><geom type="box" name="seg_7" pos="60.04797803545229 0.0 1.129604138556064" size="3.152360909390137 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 4.9274 0" /><geom type="box" name="seg_8" pos="66.38256986604175 0.0 1.0998233729334506" size="3.186857921771255 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 -4.3382 0" /><geom type="box" name="seg_9" pos="73.28496658860185 0.0 1.3108943215723816" size="3.733148201054552 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 0.4560 0" /><geom type="box" name="seg_10" pos="80.67247557662947 0.0 1.340602100335953" size="3.6525397475513985 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 -0.9320 0" /><geom type="box" name="seg_11" pos="88.1225215720667 0.0 1.0880935611157967" size="3.8205691861290365 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 4.6878 0" /><geom type="box" name="seg_12" pos="95.79329818588252 0.0 0.5633113936737798" size="3.866144616087155 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 3.1487 0" /><geom type="box" name="seg_13" pos="99.83860212389082 0.0 0.36670721582541305" size="0.17115323800441312 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 -5.1939 0" /><geom type="box" name="seg_14" pos="105.0 0.0 0.3817904746724008" size="5.0 1.5 0.1" condim="3" friction="1 0.1 0.1" rgba="0.72 0.27 0.21 1" euler="0 -0.0000 0" /><geom name="hurdle_0" type="box" pos="14.0 0.0 -0.25558537426847705" size="0.04 1.5 0.0876102896258027" condim="3" friction="1 0.1 0.1" rgba="0.95 0.85 0.15 1" /><geom name="hurdle_1" type="box" pos="23.659164454307295 0.0 0.02325854260878922" size="0.04 1.5 0.10177125967079624" condim="3" friction="1 0.1 0.1" rgba="0.95 0.85 0.15 1" /><geom name="hurdle_2" type="box" pos="32.23773618463213 0.0 0.7136520597627747" size="0.04 1.5 0.0665494833591448" condim="3" friction="1 0.1 0.1" rgba="0.95 0.85 0.15 1" /><geom name="hurdle_3" type="box" pos="40.92960431331447 0.0 0.5093947664134203" size="0.04 1.5 0.06831881025517605" condim="3" friction="1 0.1 0.1" rgba="0.95 0.85 0.15 1" /><geom name="hurdle_4" type="box" pos="50.60534498502173 0.0 0.7784604920685922" size="0.04 1.5 0.040456302099138586" condim="3" friction="1 0.1 0.1" rgba="0.95 0.85 0.15 1" /><geom name="hurdle_5" type="box" pos="59.4617666111336 0.0 1.3579690916852534" size="0.04 1.5 0.07745584992042921" condim="3" friction="1 0.1 0.1" rgba="0.95 0.85 0.15 1" /><geom name="hurdle_6" type="box" pos="67.84382334794873 0.0 1.352494479391345" size="0.04 1.5 0.04153063122900807" condim="3" friction="1 0.1 0.1" rgba="0.95 0.85 0.15 1" /><geom name="hurdle_7" type="box" pos="77.66220502580316 0.0 1.43230575437993" size="0.04 1.5 0.040661070110980975" condim="3" friction="1 0.1 0.1" rgba="0.95 0.85 0.15 1" /><geom name="hurdle_8" type="box" pos="86.91984687232228 0.0 1.3377849201462173" size="0.04 1.5 0.05073566950107784" condim="3" friction="1 0.1 0.1" rgba="0.95 0.85 0.15 1" /><geom name="lane_0_0" type="box" pos="2.5 -1.0 0.004" size="7.5 0.04 0.002" euler="0 -0.0000 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_0_1" type="box" pos="2.5 1.0 0.004" size="7.5 0.04 0.002" euler="0 -0.0000 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_1_0" type="box" pos="14.162646204395264 -1.0 -0.3531358360068724" size="4.177596479034156 0.04 0.002" euler="0 4.9039 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_1_1" type="box" pos="14.162646204395264 1.0 -0.3531358360068724" size="4.177596479034156 0.04 0.002" euler="0 4.9039 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_2_0" type="box" pos="23.25463740548097 -1.0 -0.12269270861908115" size="4.965390189684131 0.04 0.002" euler="0 -6.7960 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_2_1" type="box" pos="23.25463740548097 1.0 -0.12269270861908115" size="4.965390189684131 0.04 0.002" euler="0 -6.7960 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_3_0" type="box" pos="32.11970671396349 -1.0 0.6456835075929601" size="3.9384283353211402 0.04 0.002" euler="0 -2.6308 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_3_1" type="box" pos="32.11970671396349 1.0 0.6456835075929601" size="3.9384283353211402 0.04 0.002" euler="0 -2.6308 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_4_0" type="box" pos="39.4835255618484 -1.0 0.5582092522578194" size="3.4395216526049954 0.04 0.002" euler="0 4.4729 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_4_1" type="box" pos="39.4835255618484 1.0 0.5582092522578194" size="3.4395216526049954 0.04 0.002" euler="0 4.4729 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_5_0" type="box" pos="46.489088386489634 -1.0 0.48344462665015236" size="3.5822731004172312 0.04 0.002" euler="0 -3.0959 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_5_1" type="box" pos="46.489088386489634 1.0 0.48344462665015236" size="3.5822731004172312 0.04 0.002" euler="0 -3.0959 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_6_0" type="box" pos="53.49062330243736 -1.0 1.0904313166269215" size="3.449630702582537 0.04 0.002" euler="0 -6.8851 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_6_1" type="box" pos="53.49062330243736 1.0 1.0904313166269215" size="3.449630702582537 0.04 0.002" euler="0 -6.8851 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_7_0" type="box" pos="60.05691089716758 -1.0 1.2332197936549698" size="3.152360909390137 0.04 0.002" euler="0 4.9274 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_7_1" type="box" pos="60.05691089716758 1.0 1.2332197936549698" size="3.152360909390137 0.04 0.002" euler="0 4.9274 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_8_0" type="box" pos="66.37470285654706 -1.0 1.2035253987652077" size="3.186857921771255 0.04 0.002" euler="0 -4.3382 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_8_1" type="box" pos="66.37470285654706 1.0 1.2035253987652077" size="3.186857921771255 0.04 0.002" euler="0 -4.3382 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_9_0" type="box" pos="73.28579436042294 -1.0 1.414891027259688" size="3.733148201054552 0.04 0.002" euler="0 0.4560 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_9_1" type="box" pos="73.28579436042294 1.0 1.414891027259688" size="3.733148201054552 0.04 0.002" euler="0 0.4560 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_10_0" type="box" pos="80.67078394344726 -1.0 1.4445883416238121" size="3.6525397475513985 0.04 0.002" euler="0 -0.9320 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_10_1" type="box" pos="80.67078394344726 1.0 1.4445883416238121" size="3.6525397475513985 0.04 0.002" euler="0 -0.9320 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_11_0" type="box" pos="88.13102110656638 -1.0 1.1917456614962945" size="3.8205691861290365 0.04 0.002" euler="0 4.6878 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_11_1" type="box" pos="88.13102110656638 1.0 1.1917456614962945" size="3.8205691861290365 0.04 0.002" euler="0 4.6878 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_12_0" type="box" pos="95.79901064582577 -1.0 0.6671543895926029" size="3.866144616087155 0.04 0.002" euler="0 3.1487 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_12_1" type="box" pos="95.79901064582577 1.0 0.6671543895926029" size="3.866144616087155 0.04 0.002" euler="0 3.1487 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_13_0" type="box" pos="99.82918739962449 -1.0 0.47028019959525946" size="0.17115323800441312 0.04 0.002" euler="0 -5.1939 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_13_1" type="box" pos="99.82918739962449 1.0 0.47028019959525946" size="0.17115323800441312 0.04 0.002" euler="0 -5.1939 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_14_0" type="box" pos="105.0 -1.0 0.4857904746724008" size="5.0 0.04 0.002" euler="0 -0.0000 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="lane_14_1" type="box" pos="105.0 1.0 0.4857904746724008" size="5.0 0.04 0.002" euler="0 -0.0000 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="paint_40" type="box" pos="40.000233963491404 0 0.5167861230617837" size="0.06 1.5 0.002" euler="0 4.4729 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="paint_50" type="box" pos="49.99983797729349 0 0.6723273462233295" size="0.06 1.5 0.002" euler="0 -3.0959 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="paint_60" type="box" pos="60.00025767870333 0 1.2371002436302536" size="0.06 1.5 0.002" euler="0 4.9274 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="paint_70" type="box" pos="70.0000238780333 0 1.4400444030192678" size="0.06 1.5 0.002" euler="0 0.4560 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="paint_80" type="box" pos="79.99995120288898 0 1.432675198997495" size="0.06 1.5 0.002" euler="0 -0.9320 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="paint_90" type="box" pos="90.0002451788798 0 1.0374648082231672" size="0.06 1.5 0.002" euler="0 4.6878 0" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="paint_100" type="box" pos="99.9997284214154 0 0.484778156896531" size="0.15 1.5 0.002" euler="0 -5.1939 0" contype="0" conaffinity="0" rgba="1 0.84 0 1" /><geom name="wp_0" type="cylinder" pos="18.0 -0.3510738581007851 -0.6763913277885595" size="0.18 0.01" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="wp_1" type="cylinder" pos="30.262956165182803 -0.38416538726432525 0.5663641959175354" size="0.18 0.01" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="wp_2" type="cylinder" pos="45.00242700441179 0.2511040077428284 0.4090304594559017" size="0.18 0.01" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="wp_3" type="cylinder" pos="58.45356448444471 0.16762756575626292 1.377431865887596" size="0.18 0.01" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="wp_4" type="cylinder" pos="72.35410099676983 -0.0017031123620232513 1.4283068038459417" size="0.18 0.01" contype="0" conaffinity="0" rgba="1 1 1 1" /><geom name="wp_5" type="cylinder" pos="87.85770450018887 -0.2075764651963815 1.2201443617468404" size="0.18 0.01" contype="0" conaffinity="0" rgba="1 1 1 1" /></worldbody>
+    <tendon>
+        <fixed name="left_hipknee">
+            <joint coef="-1" joint="left_hip_y" />
+            <joint coef="1" joint="left_knee" />
+        </fixed>
+        <fixed name="right_hipknee">
+            <joint coef="-1" joint="right_hip_y" />
+            <joint coef="1" joint="right_knee" />
+        </fixed>
+    </tendon>
+
+    <actuator>
+        <motor gear="100" joint="abdomen_y" name="abdomen_y" />
+        <motor gear="100" joint="abdomen_z" name="abdomen_z" />
+        <motor gear="100" joint="abdomen_x" name="abdomen_x" />
+        <motor gear="100" joint="right_hip_x" name="right_hip_x" />
+        <motor gear="100" joint="right_hip_z" name="right_hip_z" />
+        <motor gear="300" joint="right_hip_y" name="right_hip_y" />
+        <motor gear="200" joint="right_knee" name="right_knee" />
+        <motor gear="100" joint="left_hip_x" name="left_hip_x" />
+        <motor gear="100" joint="left_hip_z" name="left_hip_z" />
+        <motor gear="300" joint="left_hip_y" name="left_hip_y" />
+        <motor gear="200" joint="left_knee" name="left_knee" />
+        <motor gear="25" joint="right_shoulder1" name="right_shoulder1" />
+        <motor gear="25" joint="right_shoulder2" name="right_shoulder2" />
+        <motor gear="25" joint="right_elbow" name="right_elbow" />
+        <motor gear="25" joint="left_shoulder1" name="left_shoulder1" />
+        <motor gear="25" joint="left_shoulder2" name="left_shoulder2" />
+        <motor gear="25" joint="left_elbow" name="left_elbow" />
+    </actuator>
+</mujoco>

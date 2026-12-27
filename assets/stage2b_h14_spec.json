@@ -1,0 +1,86 @@
+{
+  "stage": "stage2b_h14",
+  "seed": 42,
+  "lane_half_width": 1.0,
+  "segments": [
+    {
+      "x0": -5.0,
+      "x1": 110.0,
+      "z0": 0.0,
+      "z1": 0.0
+    }
+  ],
+  "hurdles": [
+    {
+      "id": 0,
+      "x": 14.0,
+      "z_base": 0.0,
+      "height": 0.14,
+      "depth": 0.08
+    },
+    {
+      "id": 1,
+      "x": 22.0,
+      "z_base": 0.0,
+      "height": 0.14,
+      "depth": 0.08
+    },
+    {
+      "id": 2,
+      "x": 30.0,
+      "z_base": 0.0,
+      "height": 0.14,
+      "depth": 0.08
+    },
+    {
+      "id": 3,
+      "x": 38.0,
+      "z_base": 0.0,
+      "height": 0.14,
+      "depth": 0.08
+    },
+    {
+      "id": 4,
+      "x": 46.0,
+      "z_base": 0.0,
+      "height": 0.14,
+      "depth": 0.08
+    },
+    {
+      "id": 5,
+      "x": 54.0,
+      "z_base": 0.0,
+      "height": 0.14,
+      "depth": 0.08
+    },
+    {
+      "id": 6,
+      "x": 62.0,
+      "z_base": 0.0,
+      "height": 0.14,
+      "depth": 0.08
+    },
+    {
+      "id": 7,
+      "x": 70.0,
+      "z_base": 0.0,
+      "height": 0.14,
+      "depth": 0.08
+    },
+    {
+      "id": 8,
+      "x": 78.0,
+      "z_base": 0.0,
+      "height": 0.14,
+      "depth": 0.08
+    },
+    {
+      "id": 9,
+      "x": 86.0,
+      "z_base": 0.0,
+      "height": 0.14,
+      "depth": 0.08
+    }
+  ],
+  "waypoints": []
+}

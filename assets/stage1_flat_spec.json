@@ -1,0 +1,15 @@
+{
+  "stage": "stage1_flat",
+  "seed": 42,
+  "lane_half_width": 1.0,
+  "segments": [
+    {
+      "x0": -5.0,
+      "x1": 110.0,
+      "z0": 0.0,
+      "z1": 0.0
+    }
+  ],
+  "hurdles": [],
+  "waypoints": []
+}
