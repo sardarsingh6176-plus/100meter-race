@@ -5,6 +5,4 @@ __pycache__
 logs
 videos
 replays
-models/*.zip
-models/*.pkl
-models/
+

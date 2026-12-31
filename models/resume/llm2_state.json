@@ -1,0 +1,14 @@
+{
+  "model_name": "llm2",
+  "plan_idx": 6,
+  "stage_key": "DONE",
+  "track_name": "stage3_pool_0",
+  "stage_steps_done": 0,
+  "global_steps_done": 7500000,
+  "total_plan_steps": 7500000,
+  "percent": 100.0,
+  "best_dist": 3.32,
+  "steps_scale": 1.0,
+  "seed": 42,
+  "updated_at": "2026-12-27 21:11:12"
+}
